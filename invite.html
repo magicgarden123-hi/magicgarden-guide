@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>매직가든 · 친구 초대장</title><link rel="icon" href="img/_icon.png">
+<meta name="theme-color" content="#f6efe1">
+<meta property="og:title" content="매직가든 친구 초대장"><meta property="og:description" content="같이 마을 키워요! 추천 코드를 넣으면 나도 친구도 보석 선물">
+<meta property="og:type" content="website"><meta property="og:site_name" content="매직가든"><meta property="og:url" content="https://magicgarden123-hi.github.io/magicgarden-guide/invite.html"><meta property="og:image" content="https://magicgarden123-hi.github.io/magicgarden-guide/invite_hero.jpg"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="500"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://magicgarden123-hi.github.io/magicgarden-guide/invite_hero.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#2e2118;--sub:#8a7562;--line:#eadcc2;--cream:#fffcf6;--gold:#c99a3b;--gold2:#f3d58a;--green:#2f6b3a;--green2:#3f8a4b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 60% at 50% 0%,#fff8e8 0%,#f6efe1 55%,#efe4cd 100%) fixed;min-height:100vh}
+main{max-width:440px;margin:0 auto;padding:20px 18px 44px}
+.hero{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px -14px rgba(70,45,20,.45),0 0 0 1px rgba(255,255,255,.6) inset}
+.hero img{display:block;width:100%;aspect-ratio:1024/500;object-fit:cover;object-position:62% 50%;image-rendering:pixelated}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(30,20,10,.18))}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;margin:22px auto 0;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--gold);background:#fff6df;border:1px solid #f0dfb4}
+.head{text-align:center}
+h1{font-size:25px;line-height:1.35;margin:12px 0 6px;font-weight:800;letter-spacing:-.02em}
+.lead{margin:0;color:var(--sub);font-size:15px}
+
+/* 초대장(티켓) */
+.ticket{position:relative;margin:24px 0 18px;padding:2px;border-radius:20px;background:linear-gradient(135deg,var(--gold2),var(--gold) 45%,#e9c97a 70%,var(--gold2))}
+.tin{position:relative;border-radius:18px;background:var(--cream);padding:20px 20px 18px}
+.tin:before,.tin:after{content:"";position:absolute;top:96px;width:22px;height:22px;border-radius:50%;background:#f4ecdc;box-shadow:inset 0 0 0 2px #e2c47c}
+.tin:before{left:-13px}.tin:after{right:-13px}
+.tlabel{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.code b{font-size:24px;font-weight:800;letter-spacing:-.01em;word-break:break-all}
+.copy{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font:600 15px Pretendard,sans-serif;color:var(--ink);background:#f6e7bf;cursor:pointer;transition:transform .1s}
+.copy:active{transform:scale(.96)}
+.copy svg{width:16px;height:16px}
+.cut{margin:16px -20px 14px;border-top:2px dashed #ead9b4}
+.gift{display:flex;gap:12px;align-items:center}
+.gift .gem{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,#e9f3ff,#cfe3ff)}
+.gift p{margin:0;font-size:14px;color:#5b4a3b}.gift p b{color:var(--ink)}
+.toast{height:0;overflow:hidden;text-align:center;font-size:13px;font-weight:600;color:var(--green2);transition:height .2s}
+.toast.on{height:22px;margin-top:8px}
+
+/* 버튼 */
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:16px;font:700 17px Pretendard,sans-serif;text-decoration:none;cursor:pointer;margin:10px 0;transition:transform .1s,box-shadow .1s}
+.cta:active{transform:translateY(1px)}
+.cta.dark{color:#fff;background:linear-gradient(180deg,#2b2b2b,#0f0f0f);box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}
+.cta.green{color:#fff;background:linear-gradient(180deg,var(--green2),var(--green));box-shadow:0 10px 22px -10px rgba(47,107,58,.7)}
+.cta small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:.04em}
+.cta .t{text-align:left;line-height:1.2}
+.cta svg{width:22px;height:22px;flex:none}
+
+.note{border-radius:18px;background:#fffaf0;border:1px solid var(--line);padding:18px;margin:10px 0}
+.note h3{margin:0 0 4px;font-size:16px}
+.note p{margin:0 0 12px;font-size:14px;color:#5b4a3b}
+.fine{font-size:12px;color:var(--sub);margin:8px 0 0}.fine.bad{color:#b3452f;font-weight:600}
+#em{width:100%;border:1px solid #e2cfa6;border-radius:12px;padding:13px 14px;font:500 16px Pretendard,sans-serif;background:#fff;color:var(--ink);outline:none}
+#em:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f6e7bf}
+.cta:disabled{opacity:.6}
+
+/* 순서 */
+.steps{margin:26px 0 8px;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 18px 46px;font-size:15px;counter-increment:s}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--gold);background:#fff6df;border:1px solid #efd9a6}
+.steps li:not(:last-child):after{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:1px;background:#e6d3ab}
+.steps b{font-weight:700}
+.sec{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--sub);margin:30px 0 12px;text-align:center}
+footer{text-align:center;font-size:12px;color:var(--sub);margin-top:22px}
+footer img{width:28px;height:28px;border-radius:8px;vertical-align:middle;margin-right:6px;image-rendering:pixelated}
+</style></head><body><main>
+
+<div class="hero"><img src="invite_hero.jpg" alt="매직가든"></div>
+
+<div class="head">
+  <span class="eyebrow">✦ INVITATION</span>
+  <h1 id="title">친구가 매직가든에<br>초대했어요</h1>
+  <p class="lead">일꾼들이 알아서 농사짓는 작은 도트 마을</p>
+</div>
+
+<div class="ticket" id="ticket" hidden><div class="tin">
+  <div class="tlabel">초대 코드</div>
+  <div class="code"><b id="code"></b>
+    <button class="copy" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>복사</button></div>
+  <div class="toast" id="copied">복사했어요 · 게임에서 [붙여넣기]를 누르세요</div>
+  <div class="cut"></div>
+  <div class="gift"><div class="gem">💎</div><p>마을 이름을 지을 때 <b>추천 칸</b>에 넣으면<br><b>나도 친구도 보석 선물</b>을 받아요</p></div>
+</div></div>
+
+<div id="stores"></div>
+
+<div class="sec">시작하는 방법</div>
+<ol class="steps" id="steps"></ol>
+
+<footer><img src="img/_icon.png" alt="">매직가든</footer>
+</main>
+<script>
+// 안드로이드: 'test' = 비공개 테스트 중(테스터 신청 안내) · 'store' = 정식 출시 뒤(플레이 스토어 + 추천 코드 자동)
+//  정식 출시 날 이 값만 'store'로 바꿔서 bash Tools/Guide/publish_guide.sh
+const ANDROID = 'test';
+const IOS_URL = 'https://apps.apple.com/kr/app/id6842922187';
+const PKG = 'com.magicgarden.game';
+const PROJECT = '5e6559f8-d9f7-4ee6-b224-cc85417a8947';   // Unity 프로젝트 (공개 값 — 운영실과 같음)
+const OPTIN = 'https://play.google.com/apps/testing/' + PKG;   // 명단에 들어간 뒤 누르면 테스트 참여
+
+// 1.0.4 c = 코드 그대로(예전 링크) · k = base64url (게임 1.0.4부터)
+function unb64(t) { try { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; return new TextDecoder().decode(Uint8Array.from(atob(t), ch => ch.charCodeAt(0))); } catch (e) { return ''; } }
+const qs = new URLSearchParams(location.search);
+const raw = (qs.get('c') || unb64(qs.get('k') || '')).trim();
+const code = /^[^<>"'&]{1,30}#\d{2,8}$/.test(raw) ? raw : '';
+const ua = navigator.userAgent || '';
+const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+const isAnd = /Android/i.test(ua);
+const $ = id => document.getElementById(id);
+
+if (code) {
+  $('ticket').hidden = false; $('code').textContent = code;
+  const v = code.slice(0, code.lastIndexOf('#'));
+  $('title').innerHTML = `<span style="color:var(--gold)">${v.replace(/[<>&]/g, '')}</span>에서<br>매직가든에 초대했어요`;
+}
+async function copyCode(silent) {
+  if (!code) return;
+  try { await navigator.clipboard.writeText(code); }
+  catch (e) { const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (x) {} t.remove(); }
+  if (!silent) $('copied').classList.add('on');
+}
+$('copy').onclick = () => copyCode(false);
+
+const playUrl = 'https://play.google.com/store/apps/details?id=' + PKG + (code ? '&referrer=' + encodeURIComponent('mgref=' + encodeURIComponent(code)) : '');
+
+const dl = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
+const iosBtn = `<a class="cta dark" href="${IOS_URL}" data-copy>${dl}<span class="t"><small>iPhone · iPad</small>App Store에서 받기</span></a>`;
+const andBtn = ANDROID === 'store'
+  ? `<a class="cta green" href="${playUrl}">${dl}<span class="t"><small>Android</small>Google Play에서 받기</span></a>`
+  : `<div class="note" id="apply"><h3>안드로이드는 지금 테스트 중이에요</h3><p>플레이 스토어에서 쓰는 <b>구글 계정 이메일</b>을 남겨 주시면 하루 안에 테스터로 넣어 드려요.</p>
+      <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="example@gmail.com" maxlength="120">
+      <button class="cta green" id="send" style="margin:10px 0 0">테스터 신청하기</button>
+      <p class="fine" id="amsg">이메일은 테스터 명단에 넣는 데만 쓰고, 넣은 뒤 지워요.</p></div>
+    <div class="note" id="after" hidden><h3>신청했어요!</h3><p>하루 안에 넣어 드려요. 넣어지면 아래 버튼으로 테스트에 참여한 뒤 플레이 스토어에서 받으세요. <b>이 페이지를 저장해 두세요.</b></p>
+      <a class="cta green" href="${OPTIN}" style="margin:0">테스트 참여하기</a></div>`;
+$('stores').innerHTML = isIOS ? iosBtn : isAnd ? andBtn : iosBtn + andBtn;
+for (const a of document.querySelectorAll('[data-copy]')) a.addEventListener('click', () => copyCode(true));
+
+// 테스터 신청: Unity 익명 로그인 → 서버 tester.js apply (이메일은 서버만 읽는 칸에)
+async function post(url, body, h) {
+  const r = await fetch(url, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, h || {}), body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j && (j.detail || j.title)) || ('오류 ' + r.status));
+  return j;
+}
+async function signIn() {
+  const st = localStorage.getItem('mg_inv_st'), H = { ProjectId: PROJECT };
+  let a = null;
+  if (st) a = await post('https://player-auth.services.api.unity.com/v1/authentication/session-token', { sessionToken: st }, H).catch(() => null);
+  if (!a) a = await post('https://player-auth.services.api.unity.com/v1/authentication/anonymous', {}, H);
+  if (a.sessionToken) localStorage.setItem('mg_inv_st', a.sessionToken);
+  return a.idToken;
+}
+if (localStorage.getItem('mg_inv_sent') && $('after')) { $('apply').hidden = true; $('after').hidden = false; }
+if ($('send')) $('send').onclick = async () => {
+  const em = $('em').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)) { $('amsg').textContent = '이메일을 다시 확인해 주세요'; $('amsg').className = 'fine bad'; return; }
+  $('send').disabled = true; $('send').textContent = '보내는 중…';
+  try {
+    const t = await signIn();
+    const r = (await post(`https://cloud-code.services.api.unity.com/v1/projects/${PROJECT}/scripts/tester`, { params: { action: 'apply', email: em, code } }, { Authorization: 'Bearer ' + t })).output || {};
+    if (!r.ok) throw new Error(r.error || '신청을 받지 못했어요');
+    localStorage.setItem('mg_inv_sent', '1');
+    $('apply').hidden = true; $('after').hidden = false;
+  } catch (e) {
+    $('amsg').textContent = (e.message || '신청을 받지 못했어요') + ' · 잠시 뒤 다시 해 주세요'; $('amsg').className = 'fine bad';
+    $('send').disabled = false; $('send').textContent = '테스터 신청하기';
+  }
+};
+
+const auto = isAnd && ANDROID === 'store';
+$('steps').innerHTML =
+  (code && !auto ? '<li>위 초대 코드를 <b>복사</b>해요</li>' : '') +
+  '<li>앱을 받아 켜고 <b>구글 또는 애플</b>로 로그인해요</li>' +
+  (code ? (auto ? '<li>마을 이름을 지을 때 추천 칸에 <b>코드가 미리</b> 들어가 있어요</li>' : '<li>마을 이름을 지을 때 추천 칸의 <b>[붙여넣기]</b>를 눌러요</li>')
+        : '<li>마을 이름을 지을 때 친구 코드를 <b>추천 칸</b>에 넣어요</li>') +
+  '<li>평원 회관이 올라가면 <b>나와 친구 모두 보석 선물</b>!</li>';
+</script>
+</body></html>
