@@ -131,8 +131,10 @@ const andBtn = ANDROID === 'store'
       <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="example@gmail.com" maxlength="120">
       <button class="cta green" id="send" style="margin:10px 0 0">테스터 신청하기</button>
       <p class="fine" id="amsg">이메일은 테스터 명단에 넣는 데만 쓰고, 넣은 뒤 지워요.</p></div>
-    <div class="note" id="after" hidden><h3>신청했어요!</h3><p>하루 안에 넣어 드려요. 넣어지면 아래 버튼으로 테스트에 참여한 뒤 플레이 스토어에서 받으세요. <b>이 페이지를 저장해 두세요.</b></p>
-      <a class="cta green" href="${OPTIN}" style="margin:0">테스트 참여하기</a></div>`;
+    <div class="note" id="after" hidden><h3>신청했어요!</h3><p>하루 안에 테스터로 넣어 드려요. 그 뒤 <b>① 테스트 참여하기</b> → <b>② 플레이 스토어에서 받기</b> 순서로 눌러 주세요. <b>이 페이지를 저장해 두세요</b> (다시 열면 이 버튼이 바로 나와요).</p>
+      <a class="cta green" href="${OPTIN}" style="margin:0 0 10px">① 테스트 참여하기</a>
+      <a class="cta green" href="${playUrl}" data-copy style="margin:0">${dl}<span class="t"><small>Android</small>② 플레이 스토어에서 받기</span></a>
+      <p class="fine">테스터로 넣어지기 전에는 플레이 스토어에서 '찾을 수 없음'으로 나올 수 있어요.</p></div>`;
 $('stores').innerHTML = isIOS ? iosBtn : isAnd ? andBtn : iosBtn + andBtn;
 for (const a of document.querySelectorAll('[data-copy]')) a.addEventListener('click', () => copyCode(true));
 
