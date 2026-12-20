@@ -116,7 +116,7 @@ const dl = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const iosBtn = `<a class="cta dark" href="${IOS_URL}" data-copy>${dl}<span class="t"><small>iPhone · iPad</small>App Store에서 받기</span></a>`;
 const andBtn = ANDROID === 'store'
   ? `<a class="cta green" href="${playUrl}">${dl}<span class="t"><small>Android</small>Google Play에서 받기</span></a>`
-  : `<div class="note" id="apply"><h3>안드로이드는 지금 테스트 중이에요</h3><p>${isAnd ? '' : '아이폰은 위 버튼으로 바로 받을 수 있어요. <b>안드로이드만</b> '}플레이 스토어에서 쓰는 <b>구글 계정 이메일</b>을 남겨 주세요. 보통 1~2시간, 늦어도 하루 안에 테스터로 넣어 드려요.</p>
+  : `<div class="note" id="apply"><h3>안드로이드는 지금 테스트 중이에요</h3><p>${isAnd ? '' : '아이폰은 위 버튼으로 바로 받을 수 있어요. <b>안드로이드만</b> '}<b>구글 플레이에 로그인한 지메일 주소</b>(…@gmail.com)를 남겨 주세요. 네이버 같은 다른 메일 주소는 테스터로 넣을 수 없어요. 보통 1~2시간, 늦어도 하루 안에 테스터로 넣어 드려요.</p>
       <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="example@gmail.com" maxlength="120">
       <button class="cta green" id="send" style="margin:10px 0 0">테스터 신청하기</button>
       <p class="fine" id="amsg" style="margin-top:14px">이메일은 테스터 명단에 넣는 데만 쓰고, 넣은 뒤 지워요.</p></div>
