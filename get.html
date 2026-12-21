@@ -88,7 +88,8 @@ const ANDROID = 'test';
 const IOS_URL = 'https://apps.apple.com/kr/app/id6842922187';
 const PKG = 'com.magicgarden.game';
 const PROJECT = '5e6559f8-d9f7-4ee6-b224-cc85417a8947';   // Unity 프로젝트 (공개 값 — 운영실과 같음)
-const OPTIN = 'https://play.google.com/apps/testing/' + PKG;   // 명단에 들어간 뒤 누르면 테스트 참여
+const OPTIN = 'https://play.google.com/apps/testing/' + PKG;   // 그룹에 가입한 뒤 누르면 테스트 참여
+const GROUP = 'https://groups.google.com/g/magicgarden-testers';   // 12/21 공개 가입 구글 그룹 = 비공개 테스트 '그룹 테스터' 트랙 (이메일 신청 없이 바로)
 
 // 1.0.4 c = 코드 그대로(예전 링크) · k = base64url (게임 1.0.4부터)
 function unb64(t) { try { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; return new TextDecoder().decode(Uint8Array.from(atob(t), ch => ch.charCodeAt(0))); } catch (e) { return ''; } }
@@ -116,15 +117,11 @@ const dl = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const iosBtn = `<a class="cta dark" href="${IOS_URL}" data-copy>${dl}<span class="t"><small>iPhone · iPad</small>App Store에서 받기</span></a>`;
 const andBtn = ANDROID === 'store'
   ? `<a class="cta green" href="${playUrl}">${dl}<span class="t"><small>Android</small>Google Play에서 받기</span></a>`
-  : `<div class="note" id="apply"><h3>안드로이드는 지금 테스트 중이에요</h3><p>${isAnd ? '' : '아이폰은 위 버튼으로 바로 받을 수 있어요. <b>안드로이드만</b> '}<b>구글 플레이에 로그인한 지메일 주소</b>(…@gmail.com)를 남겨 주세요. 네이버 같은 다른 메일 주소는 테스터로 넣을 수 없어요. 보통 1~2시간, 늦어도 하루 안에 테스터로 넣어 드려요.</p>
-      <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="example@gmail.com" maxlength="120">
-      <button class="cta green" id="send" style="margin:10px 0 0">테스터 신청하기</button>
-      <p class="fine" id="amsg" style="margin-top:14px">이메일은 테스터 명단에 넣는 데만 쓰고, 넣은 뒤 지워요.</p></div>
-    <div class="note" id="after" hidden><h3>신청했어요!</h3><p style="margin:0">보통 1~2시간, 늦어도 하루 안에 테스터로 넣어 드려요. <b>따로 연락은 가지 않아요.</b> 조금 뒤 이 페이지로 돌아와 아래 ① → ② 순서로 눌러 주세요.</p></div>
-    <div class="note" id="howget"><h3>신청한 뒤 받는 방법</h3><p>신청하고 1~2시간 뒤, <b>신청한 구글 계정</b>으로 순서대로 눌러 주세요.</p>
-      <a class="cta green" href="${OPTIN}" style="margin:0 0 10px">① 테스트 참여하기</a>
-      <a class="cta green" href="${playUrl}" data-copy style="margin:0">${dl}<span class="t"><small>Android</small>② 플레이 스토어에서 받기</span></a>
-      <p class="fine" style="margin-top:14px">①에서 참여 버튼이 안 보이거나 ②에서 '찾을 수 없음'이 나오면 아직 명단에 들어가기 전이에요. 조금 뒤 다시 눌러 주세요.</p></div>`;
+  : `<div class="note" id="howget"><h3>안드로이드는 지금 테스트 중이에요</h3><p>${isAnd ? '' : '아이폰은 위 버튼으로 바로 받을 수 있어요. <b>안드로이드만</b> '}<b>구글 플레이에 로그인한 구글 계정</b>으로 아래 ① → ② → ③ 순서로 눌러 주세요. 기다릴 필요 없이 바로 받을 수 있어요.</p>
+      <a class="cta green" href="${GROUP}" style="margin:0 0 10px">① 테스터 그룹 가입하기</a>
+      <a class="cta green" href="${OPTIN}" style="margin:0 0 10px">② 테스트 참여하기</a>
+      <a class="cta green" href="${playUrl}" data-copy style="margin:0">${dl}<span class="t"><small>Android</small>③ 플레이 스토어에서 받기</span></a>
+      <p class="fine" style="margin-top:14px">①에서 [그룹 가입]을 누른 뒤 ②로 넘어가 주세요. ②에서 참여 버튼이 안 보이면 ①을 가입한 구글 계정이 맞는지 봐 주세요.</p></div>`;
 $('stores').innerHTML = isIOS ? iosBtn : isAnd ? andBtn : iosBtn + andBtn;
 for (const a of document.querySelectorAll('[data-copy]')) a.addEventListener('click', () => copyCode(true));
 
